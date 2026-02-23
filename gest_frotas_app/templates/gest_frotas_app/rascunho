@@ -1,0 +1,25 @@
+    
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+        }
+
+
+<li class="nav-item">
+    <a class="nav-link active" href="{% url 'index' %}">
+        <i class="bi bi-house-door"></i> Home</a>
+</li>
+
+<li class="nav-item">
+    <a class="nav-link" href="#">
+        <i class="bi bi-envelope"></i> Contato
+    </a>
+</li>
+
+<li class="nav-item">
+    <a class="nav-link" href="#">
+        <i class="bi bi-person"></i> Perfil
+    </a>
+</li>

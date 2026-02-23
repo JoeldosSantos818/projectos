@@ -1,0 +1,384 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GestFrotas - Login Admin</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 380px;
+            padding: 1.5rem;
+        }
+
+        .login-card {
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            padding: 2rem;
+            border: 1px solid #e9ecef;
+        }
+
+        /* Admin Avatar */
+        .admin-avatar {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .avatar-icon {
+            width: 80px;
+            height: 80px;
+            background: #f0f3f8;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.75rem;
+            border: 2px solid #e9ecef;
+        }
+
+        .avatar-icon i {
+            font-size: 2.5rem;
+            color: #1e2a3a;
+        }
+
+        .admin-avatar h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #1e2a3a;
+            margin: 0;
+        }
+
+        .admin-avatar p {
+            color: #6c757d;
+            font-size: 0.9rem;
+            margin: 0.25rem 0 0;
+        }
+
+        /* Formulário */
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .input-group {
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.2s ease;
+            background: #ffffff;
+        }
+
+        .input-group:focus-within {
+            border-color: #1e2a3a;
+            box-shadow: 0 0 0 3px rgba(30, 42, 58, 0.05);
+        }
+
+        .input-group-text {
+            background: #f8f9fa;
+            border: none;
+            color: #6c757d;
+            padding: 0.75rem 1rem;
+        }
+
+        .form-control {
+            border: none;
+            padding: 0.75rem 1rem;
+            font-size: 0.95rem;
+            color: #1e2a3a;
+            background: transparent;
+        }
+
+        .form-control:focus {
+            box-shadow: none;
+            outline: none;
+            background: transparent;
+        }
+
+        .form-control::placeholder {
+            color: #adb5bd;
+            font-size: 0.95rem;
+        }
+
+        /* Botões */
+        .btn-login {
+            width: 100%;
+            padding: 0.875rem;
+            background: #1e2a3a;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .btn-login:hover {
+            background: #2c3e50;
+        }
+
+        .btn-login i {
+            font-size: 1.1rem;
+        }
+
+        .btn-sair {
+            width: 100%;
+            padding: 0.875rem;
+            background: transparent;
+            color: #dc3545;
+            border: 1px solid #dc3545;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .btn-sair:hover {
+            background: #dc3545;
+            color: #fff;
+        }
+
+        /* Alertas */
+        .alert {
+            border-radius: 8px;
+            padding: 0.875rem 1rem;
+            margin-bottom: 1.25rem;
+            border: none;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #fef2f2;
+            color: #dc3545;
+            border: 1px solid #fee;
+        }
+
+        .alert i {
+            font-size: 1rem;
+        }
+
+        /* Loading */
+        .spinner {
+            display: none;
+            width: 18px;
+            height: 18px;
+            border: 2px solid #ffffff;
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        .btn-login.loading .spinner {
+            display: inline-block;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <!-- Admin Avatar -->
+            <div class="admin-avatar">
+                <div class="avatar-icon">
+                    <i class="bi bi-person-circle"></i>
+                </div>
+                <h2>Admin</h2>
+                <p>Acesso restrito</p>
+            </div>
+
+            <!-- Mensagens de Erro -->
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert">
+                        <i class="bi bi-exclamation-triangle-fill"></i>
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <!-- Formulário de Login -->
+            <form method="POST" action="{% url 'login' %}" id="loginForm">
+                {% csrf_token %}
+                
+                <div class="form-group">
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="bi bi-person"></i>
+                        </span>
+                        <input type="text" 
+                               class="form-control" 
+                               name="username" 
+                               placeholder="Usuário"
+                               required 
+                               autofocus>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="bi bi-lock"></i>
+                        </span>
+                        <input type="password" 
+                               class="form-control" 
+                               name="password" 
+                               placeholder="Senha"
+                               required>
+                        <span class="input-group-text" style="cursor: pointer;" onclick="togglePassword()">
+                            <i class="bi bi-eye" id="togglePasswordIcon"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Botão Entrar -->
+                <button type="submit" class="btn-login" id="loginButton">
+                    <span class="spinner"></span>
+                    <span class="btn-text">
+                        <i class="bi bi-box-arrow-in-right"></i>
+                        <a class="navbar-brand" href="{% url 'index' %}">
+                            <i class="bi bi-box-arrow-in-right"></i>
+                            Entrar
+                        </a>
+                        
+                    </span>
+                </button>
+
+                <!-- Botão Sair do Sistema -->
+                <a href="#" class="btn-sair" onclick="confirmarSaida()">
+                    <i class="bi bi-power"></i>
+                    Sair do Sistema
+                </a>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Confirmação de Saída -->
+    <div class="modal fade" id="sairModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content">
+                <div class="modal-body text-center p-4">
+                    <i class="bi bi-question-circle" style="font-size: 2.5rem; color: #dc3545; margin-bottom: 1rem;"></i>
+                    <h5 class="mb-3">Confirmar Saída</h5>
+                    <p class="text-muted small mb-4">Tem certeza que deseja sair do sistema?</p>
+                    <div class="d-flex gap-2 justify-content-center">
+                        <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">
+                            <i class="bi bi-x-circle"></i> Não
+                        </button>
+                        <button type="button" class="btn btn-sm btn-danger" onclick="fecharSistema()">
+                            <i class="bi bi-check-circle"></i> Sim, Sair
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Mostrar/Esconder Senha
+        function togglePassword() {
+            const passwordInput = document.querySelector('input[name="password"]');
+            const icon = document.getElementById('togglePasswordIcon');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.classList.remove('bi-eye');
+                icon.classList.add('bi-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                icon.classList.remove('bi-eye-slash');
+                icon.classList.add('bi-eye');
+            }
+        }
+
+        // Loading no botão de login
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            const button = document.getElementById('loginButton');
+            button.classList.add('loading');
+            button.disabled = true;
+        });
+
+        // Confirmar saída do sistema
+        function confirmarSaida() {
+            var modal = new bootstrap.Modal(document.getElementById('sairModal'));
+            modal.show();
+        }
+
+        // Fechar sistema completamente
+        function fecharSistema() {
+            // Tenta fechar a janela
+            window.close();
+            
+            // Se não conseguir fechar (segurança do navegador), redireciona para página em branco
+            setTimeout(function() {
+                window.location.href = 'about:blank';
+            }, 500);
+        }
+
+        // Validação básica
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            const username = document.querySelector('input[name="username"]').value;
+            const password = document.querySelector('input[name="password"]').value;
+            
+            if (!username || !password) {
+                e.preventDefault();
+                alert('Preencha todos os campos');
+                
+                const button = document.getElementById('loginButton');
+                button.classList.remove('loading');
+                button.disabled = false;
+            }
+        });
+
+        // Prevenir back button após logout
+        window.onload = function() {
+            if (window.history.replaceState) {
+                window.history.replaceState(null, null, window.location.href);
+            }
+            document.querySelector('input[name="username"]').focus();
+        };
+    </script>
+</body>
+</html>
