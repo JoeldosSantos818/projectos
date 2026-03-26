@@ -5,7 +5,7 @@ from django.core.files.base import ContentFile
 from django.core.mail import EmailMessage
 from .models import Viagem, Reclamacao, Veiculo, Relatorio
 
-def coletar_estatisticas(tipo="mensal"):
+def coletar_estatisticas(tipo="mensal",):
     hoje = timezone.now().date()
     if tipo == "mensal":
         inicio = hoje.replace(day=1)

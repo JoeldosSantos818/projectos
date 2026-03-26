@@ -23,3 +23,439 @@
         <i class="bi bi-person"></i> Perfil
     </a>
 </li>
+
+<i class="bi bi-file-earmark-bar-graph"></i> Relatórios
+
+
+
+opcções para user:::::<select class="form-select" id="role" name="role">
+                            <option value="admin">Administrador</option>
+                            <option value="funcionario">Funcionário</option>
+                            <option value="motorista">Motorista</option>
+                        </select>
+
+
+
+
+
+                        imprimir 
+                        baixar pdf
+                        enviar por email
+
+<div class="action-buttons no-print">
+        <button class="print-report" onclick="window.print()">
+            <i class="fas fa-print"></i> Imprimir
+        </button>
+        <button class="email-report" onclick="sendReportByEmail()">
+            <i class="fas fa-envelope"></i> Enviar por Email
+        </button>
+        <a href="{% url 'base' %}" class="btn-custom btn-primary-custom">
+            <i class="fas fa-download"></i> Download PDF
+        </a>
+    </div>
+</div>
+                                
+
+
+<div class="live-indicator">
+                <span class="live-dot"></span>
+                <span class="text-success">AO VIVO</span>
+            </div>
+
+
+
+
+
+
+                    <!-- Mensagens Django -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">
+                    <i class="bi bi-exclamation-circle"></i> {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+
+
+
+        <!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Mapa Teste Leaflet</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <style>
+        #map {
+            height: 600px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <h2>Mapa Teste - Viaturas</h2>
+    <div id="map"></div>
+
+    <script>
+        // Inicializa o mapa em Luanda
+        var map = L.map('map').setView([-8.8383, 13.2344], 12);
+
+        // Adiciona camada de tiles (mapa base)
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors'
+        }).addTo(map);
+
+        // Dados fixos de viaturas
+        var viaturas = [
+            {placa: "LD-1234", latitude: -8.8383, longitude: 13.2344},
+            {placa: "LD-5678", latitude: -8.8500, longitude: 13.2400}
+        ];
+
+        // Adiciona marcadores
+        viaturas.forEach(function(v) {
+            L.marker([v.latitude, v.longitude])
+             .addTo(map)
+             .bindPopup("<b>Placa:</b> " + v.placa);
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+                        <!Doctype>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notificações - Gest Frotas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"> 
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+    
+        .sticky {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+    
+        .cadastro, .eliminar, .rotas {
+            background-color: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            margin-bottom: 1rem;
+            transition: all 0.2s ease;
+        }
+    
+        .cadastro:hover, .eliminar:hover, .rotas:hover {
+            background-color: #e9ecef;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+    
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .nav-link {
+            font-weight: 500;
+            color: #4a5568 !important;
+            padding: 0.5rem 1rem !important;
+            margin: 0 0.25rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        .nav-link:hover {
+            background: linear-gradient(135deg, #667eea 60%);
+            color: white !important;
+            transform: translateY(-2px);
+        }
+        .nav-link.active {
+            background: linear-gradient(135deg, #667eea 60%);
+            color: white !important;
+            font-weight: 600;
+        }
+        .nav-link i {
+            margin-right: 8px;
+            font-size: 1.1rem;
+        }
+        h3 {
+            color: #030303;
+            margin: 2rem 0;
+            text-align: center;
+            animation: fadeInDown 1s ease-out;
+            transition: all 0.3s ease;
+        }
+        p {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            animation: fadeInDown 2s ease-out;
+            transition: all 0.2s ease;
+        }
+
+
+
+
+        
+        .sticky {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .cadastro, .eliminar, .rotas {
+            background-color: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            margin-bottom: 1rem;
+            transition: all 0.2s ease;
+        }
+        
+        .cadastro:hover, .eliminar:hover, .rotas:hover {
+            background-color: #e9ecef;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .nav-link {
+            font-weight: 500;
+            color: #4a5568 !important;
+            padding: 0.5rem 1rem !important;
+            margin: 0 0.25rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        .nav-link:hover {
+            background: linear-gradient(135deg, #667eea 60%);
+            color: white !important;
+            transform: translateY(-2px);
+        }
+        .nav-link.active {
+            background: linear-gradient(135deg, #667eea 60%);
+            color: white !important;
+            font-weight: 600;
+        }
+        .nav-link i {
+            margin-right: 8px;
+            font-size: 1.1rem;
+        }
+        h3 {
+            color: #030303;
+            margin: 2rem 0;
+            text-align: center;
+            animation: fadeInDown 1s ease-out;
+            transition: all 0.3s ease;
+        }
+        p {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        
+          .sticky {
+              position: sticky;
+              top: 0;
+              z-index: 1000;
+          }
+        
+          .cadastro, .eliminar, .rotas {
+              background-color: #f8f9fa;
+              padding: 1rem;
+              border-radius: 8px;
+              box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+              margin-bottom: 1rem;
+              transition: all 0.2s ease;
+          }
+        
+          .cadastro:hover, .eliminar:hover, .rotas:hover {
+              background-color: #e9ecef;
+              transform: translateY(-2px);
+              box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+          }
+        
+          @keyframes fadeInDown {
+              from {
+                  opacity: 0;
+                  transform: translateY(-20px);
+              }
+              to {
+                  opacity: 1;
+                  transform: translateY(0);
+              }
+          }
+          .nav-link {
+              font-weight: 500;
+              color: #4a5568 !important;
+              padding: 0.5rem 1rem !important;
+              margin: 0 0.25rem;
+              border-radius: 8px;
+              transition: all 0.3s ease;
+          }
+          .nav-link:hover {
+              background: linear-gradient(135deg, #667eea 60%);
+              color: white !important;
+              transform: translateY(-2px);
+          }
+          .nav-link.active {
+              background: linear-gradient(135deg, #667eea 60%);
+              color: white !important;
+              font-weight: 600;
+          }
+          .nav-link i {
+              margin-right: 8px;
+              font-size: 1.1rem;
+          }
+          h3 {
+              color: #030303;
+              margin: 2rem 0;
+              text-align: center;
+              animation: fadeInDown 1s ease-out;
+              transition: all 0.3s ease;
+          }
+          p {
+              background-color: white;
+              padding: 2rem;
+              border-radius: 8px
+    </style>
+</head>
+
+<body class="bg-light">
+    <div class="container py-5">
+        <h1 class="mb-4">Notificações</h1>
+        <p>Gerencie suas notificações e alertas relacionados à frota.</p>
+    </div>
+    <div class="container">
+        <h2>Notificações Recentes</h2>
+        <ul class="list-group">
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                Manutenção programada para o veículo XYZ
+                <span class="badge bg-primary rounded-pill">Nova</span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                Alerta de combustível baixo para o veículo ABC
+                <span class="badge bg-secondary rounded-pill">Lida</span>   
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                Renovação de seguro para o veículo DEF
+                <span class="badge bg-primary rounded-pill">Nova</span> 
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                Relatórios
+                <span class="badge bg-secondary rounded-pill">Lida</span>
+            </li>
+        </ul>   
+    </div>
+    <div class="container mt-4">
+        <h2>Configurações de Notificação</h2>
+        <form>
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" value="" id="notificacaoEmail">
+                <label class="form-check-label" for="notificacaoEmail">
+                    Receber notificações por email 
+                </label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" value="" id="notificacaoSMS">
+                <label class="form-check-label" for="notificacaoSMS">
+                    Receber notificações por SMS
+                </label>
+            </div>  
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" value="" id="notificacaoApp">
+                <label class="form-check-label" for="notificacaoApp">
+                    Receber notificações no aplicativo
+                </label>
+            </div>
+            <button type="submit" class="btn btn-primary mt-3">Salvar Configurações</button>
+        </form>
+    </div>
+    <div class="container mt-4">
+        <h2>Histórico de Notificações</h2>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th scope="col">Data</th>
+                    <th scope="col">Tipo</th>
+                    <th scope="col">Mensagem</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>2026-03-01</td>
+                    <td>Manutenção</td>
+                    <td>Manutenção programada para o veículo XYZ</td>
+                </tr>
+                <tr>
+                    <td>2026-05-28</td>
+                    <td>Alerta</td>
+                    <td>Alerta de combustível baixo para o veículo ABC</td>
+                </tr>
+                <tr>
+                    <td>2026-05-20</td>
+                    <td>Renovação</td>
+                    <td>Renovação de seguro para o veículo DEF</td>
+                </tr>
+            </tbody>
+        </table>    
+    </div>
+    <div class="container mt-4">
+        <h2>Limpar Notificações</h2>
+        <button class="btn btn-danger">Limpar Histórico de Notificações</button>
+    </div>
+    <options>
+        <option value="todas">Todas as Notificações</option>
+        <option value="novas">Notificações Novas</option>
+        <option value="lidas">Notificações Lidas</option>
+    </options>
+    <div class="container mt-4">
+        <h2>Filtrar Notificações</h2>
+        <button class="btn btn-secondary">Filtrar Notificações</button>
+    </div>
+    <div class="container mt-4">
+        <h2>Exportar Notificações</h2>
+        <button class="btn btn-success">Exportar para CSV</button>
+    </div>
+    <div class="container mt-4">
+        <h2>Configurações Avançadas</h2>
+        <form>
+            <div class="mb-3">
+                <label for="frequencia" class="form-label">Frequência de Notificações</label>
+                <select class="form-select" id="frequencia">
+                    <option value="imediata">Imediata</option>
+                    <option value="diaria">Diária</option>
+                    <option value="semanal">Semanal</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Salvar Configurações Avançadas</button>
+        </form>
+    </div>
+    <style>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>

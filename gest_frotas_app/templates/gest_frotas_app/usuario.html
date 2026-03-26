@@ -1,0 +1,336 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serviços - Usuário</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color:  #f8fafc ;
+            min-height: 100vh;
+        }
+
+
+        .navbar {
+            padding: 1rem 0;
+            background-color: transparent;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            position: sticky;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, #667eea 60%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: #4a5568 !important;
+            padding: 0.5rem 1rem !important;
+            margin: 0 0.25rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            background: linear-gradient(135deg, #667eea 60%);
+            color: white !important;
+            transform: translateY(-2px);
+        }
+
+        .nav-link.active {
+            background: linear-gradient(135deg, #667eea 60%);
+            color: white !important;
+            font-weight: 600;
+        }
+
+        .nav-link i {
+            margin-right: 8px;
+            font-size: 1.1rem;
+        }
+
+        h3 {
+            color: #030303;
+            margin: 2rem 0;
+            text-align: center;
+            animation: fadeInDown 1s ease-out;
+            transition: all 0.3s ease;
+        }
+
+        p {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            animation: fadeInDown 2s ease-out;
+            transition: all 0.2s ease;
+        }
+
+        
+        .service-card {
+            background: white;
+            border-radius: 10px;
+            padding: 12px;
+            text-align: left;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+            display:block;
+            width:200px;
+            top:0;
+            left: 20px;
+            margin-bottom: 5px;
+            color: #4a5568 !important;
+        }
+         .service-card:hover {
+            background: linear-gradient(135deg, #667eea 60%);
+            color: white !important;
+            transform: translateY(-2px);
+        }
+
+        .service-card.active {
+            background: linear-gradient(135deg, #667eea 60%);
+            color: white !important;
+            font-weight: 600;
+            top: 0;
+        }
+         .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            padding: 1rem;
+            animation: fadeInUp 1s ease-out;
+        }
+         .overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+        .overlay-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 0 10px rgba(0,0,0,0.3);
+            max-width: 400px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .container mt-4 {
+            width: 600%;
+            height: 300%;
+            font-weight: 600;  
+        }
+
+        .btn-cancel {
+            background-color: #e53e3e;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .btn-cancel:hover {
+            background-color: #c53030;
+        }
+        
+        h1 { text-align: center; color: #333; }
+        .btn {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            text-decoration: none;
+            margin: 2px;
+        }
+        .service-card{ background: #28a745; color: #fff; }
+        .btn-edit { background: #007bff; color: #fff; }
+        .btn-delete { background: #dc3545; color: #fff; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: #fff;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+        th {
+            background: #007bff;
+            color: #fff;
+        }
+
+        tr:nth-child(even) { background: #f2f2f2; }
+
+    </style>
+</head>
+<body>
+    <header> 
+        <nav class="navbar navbar-expand-lg navbar-light sticky">
+            <div class="container">
+                <a class="navbar-brand" href="{% url 'base' %}">
+                    <i class="bi bi-truck"></i> GestFrotas
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" 
+                        data-bs-target="#navbarNav" aria-controls="navbarNav" 
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="{% url 'servico' %}">
+                               <i class="bi bi-people"></i> Usuários
+                            </a> 
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    
+    
+    {% block content %}
+    <main>
+        <h3>Gestão de Usuários</h3>
+        <div class="menu">
+            <h1>Funcionários Cadastrados</h1>
+            <table>
+                <tr>
+                    <th>Nome</th>
+                    <th>Departamento</th>
+                    <th>Telefone</th>
+                    <th>Email</th>
+                    <th>Ações <a class="service-card" href="javascript:void(0)" onclick="openOverlay()">Adicionar novo</a> </th>
+                </tr>
+                {% for f in funcionarios %}
+                <tr>
+                    <td>ol{{f.nome }}</td>
+                    <td>ol{{f.departamento }}</td>
+                    <td>ol{{f.telefone }}</td>
+                    <td>ol{{f.email }}</td>    
+                </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="5">Nenhum funcionário cadastrado.</td>
+                    </tr>
+                {% endfor %}
+            </table>
+                 {% if messages %}
+                    {% for message in messages %}
+                    <p style="color: {% if message.tags == 'success' %}green{% else %}red{% endif %};">
+                        {{ message }}
+                    </p>
+                    {% endfor %}
+                {% endif %}
+
+            <div class="services-grid">    
+                <p>Administre usuários do sistema, permissões e níveis de acesso personalizados.</p>
+                <p>Mantenha o contacto direito com os usuários.</p>
+                <p>veja como enviar sms, para informar  aos usuários o estado dos veiculos.</p>
+            </div>
+        </main>
+        
+            
+                
+        
+
+    {% endblock %} 
+    
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+</body>
+    <div id="overlay" class="overlay">
+        <div class="overlay-content">
+            <div class="container mt-4">
+                <h2>Registo de Usuário</h2>
+                <form method="post" action="">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="nome" class="form-label">Nome</label>
+                        <input type="text" class="form-control" id="nome" name="nome" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="departamento" class="form-label">Departamento</label>
+                        <input type="text" class="form-control" id="departamento" name="departamento" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="telefone" class="form-label">Telefone</label>
+                        <input type="tel" class="form-control" id="telefone" name="telefone" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="email" name="email" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Senha</label>
+                        <input type="password" class="form-control" id="password" name="password" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-success">Salvar</button>
+                    <button type="button" class="btn btn-cancel" onclick="closeOverlay()">Cancelar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+     <script>
+        function openOverlay() {
+            document.getElementById("overlay").style.display = "flex";
+        }
+        function closeOverlay() {
+            document.getElementById("overlay").style.display = "none";
+        }
+
+        function togglePassword() {
+            const passwordInput = document.querySelector('input[name="password"]');
+            const icon = document.getElementById('togglePasswordIcon');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.classList.remove('bi-eye');
+                icon.classList.add('bi-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                icon.classList.remove('bi-eye-slash');
+                icon.classList.add('bi-eye');   
+            }
+        }
+    </script>
+
+</html>

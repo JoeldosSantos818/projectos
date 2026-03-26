@@ -2,61 +2,236 @@
 <!DOCTYPE html>
 <html lang="pt">
 <head>
-
     <meta charset="UTF-8">
-    <title>{% block title %}Gest Frotas{% endblock %}</title>
-   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-    
-    <!-- Bootstrap CSS -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gest Frotas</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-    
-    <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    
-    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Animate.css -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
-   <style>
-        
-   </style>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color:  #f8fafc ;
+            min-height: 100vh;
+        }
+
+
+        .navbar {
+            padding: 1rem 0;
+            background-color: transparent;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, #667eea 60%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: #4a5568 !important;
+            padding: 0.5rem 1rem !important;
+            margin: 0 0.25rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            background: linear-gradient(135deg, #667eea 60%);
+            color: white !important;
+            transform: translateY(-2px);
+        }
+
+        .nav-link.active {
+            background: linear-gradient(135deg, #667eea 60%);
+            color: white !important;
+            font-weight: 600;
+        }
+
+        .nav-link i {
+            margin-right: 8px;
+            font-size: 1.1rem;
+        }
+
+        h2 {
+            color: #030303;
+            margin: 2rem 0;
+            text-align: center;
+            animation: fadeInDown 1s ease-out;
+            transition: all 0.3s ease;
+        }
+
+        .paragrafo {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            animation: fadeInDown 2s ease-out;
+            transition: all 0.3s ease;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+        .overlay-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 0 10px rgba(0,0,0,0.3);
+            max-width: 400px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .btn-logout {
+            background-color: #f7e6e6;
+            color: #2c3e50;
+        }
+        .btn-logout:hover {
+            background-color: #667eea;
+            color: white !important;
+
+        }
+        .btn-cancel {
+            background-color: #bdc3c7;
+            color: #2c3e50;
+        }
+        .btn-cancel:hover {
+            background-color: #95a5a6;
+        }
+        @keyframes fadeIn {
+            from {opacity: 0; transform: scale(0.95);}
+            to {opacity: 1; transform: scale(1);}
+        }
+
+
+    </style>
 </head>
+
 <body>
     <header> 
-        <nav class="navbar navbar-expand-lg bg-dark" data-bs-theme="dark">
-            <div class="container-fluid">
-                <a class="navbar-brand" href="#">Gest Frotas</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <nav class="navbar navbar-expand-lg navbar-light sticky">
+            <div class="container">
+                <a class="navbar-brand" href="#">
+                    <i class="bi bi-truck"></i> GestFrotas
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" 
+                        data-bs-target="#navbarNav" aria-controls="navbarNav" 
+                        aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="collapse navbar-collapse" id="navbarNav">
-                    <ul class="navbar-nav">
+                    <ul class="navbar-nav ms-auto">
                         <li class="nav-item">
-                            <a class="nav-link active" aria-current="page" href="#">Home</a>
+                            <a class="nav-link" href="{% url "mensagem" %}">
+                                <i class="bi bi-envelope"></i> Mensagens   
+                            </a> 
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link active" aria-current="page" href={% url "servico" %}>Serviços</a>
+                            <a class="nav-link" href="{% url 'servico' %}">
+                                <i class="bi bi-gear"></i> Serviços   
+                            </a> 
+                        </li>
+                        
+                        <li class="nav-item">
+                            <a class="nav-link " href="{% url "ajuda" %}">
+                                <i class="bi bi-question-circle"></i> Ajuda  
+                            </a> 
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="#">Alterar senha</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#">Sair</a>
+                            <a class="nav-link" href="javascript:void(0)" onclick="openOverlay()">
+                                <i class="bi bi-box-arrow-right"></i> Terminar a Sessão  
+                            </a> 
                         </li>
                     </ul>
                 </div>
             </div>
         </nav>
-    </header> 
-    <div>
-        <h2> Olá seja bem vindo ao Gest Frotas </h2>
-    
-    </div>
+    </header>
+
+    <main>
+        <div>
+            <h2> Olá seja bem vindo {{ username }} </h2>
+        </div>
+        <div class="paragrafo">
+            <p> O Gest Frotas é um sistema de gestão de frotas que permite aos utilizadores gerir os seus serviços de forma eficiente e organizada. </p>
+            <p> Com o Gest Frotas, pode criar, editar e eliminar serviços, bem como visualizar uma lista de todos os serviços existentes. </p>
+            <p> O sistema foi desenvolvido para ser fácil de usar e intuitivo, permitindo que os utilizadores possam gerir os seus serviços sem dificuldades. </p>
+        </div>
+
+        <div class="paragrafo">
+            <p> Aqui poderá gerir os seus serviços, criar novos serviços, editar ou eliminar serviços existentes. </p>
+            <p> Utilize a barra de navegação para aceder às diferentes funcionalidades do sistema. </p>
+            <p> Se tiver alguma dúvida ou precisar de ajuda, não hesite em contactar o suporte técnico. </p>
+        </div>
+    </main>
+
+    <footer>
+     
+    </footer>
 
     {% block content %}{% endblock %} 
     
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
 
 </body>
+    
+    <div class="overlay" id="overlay">
+        <div class="overlay-content">
+            <h2>Confirmar término da sessão</h2>
+            <p>Tem certeza que deseja sair?</p>
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-logout" >Sim</button>
+                <button type="button" class="btn btn-cancel" onclick="closeOverlay()">Cancelar</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function openOverlay() {
+            document.getElementById("overlay").style.display = "flex";
+        }
+        function closeOverlay() {
+            document.getElementById("overlay").style.display = "none";
+        }
+        
+        function logout() { 
+            alert("Sessão terminada com sucesso!");
+            window.location.href = "{% url 'login' %}";
+        } 
+
+        function cancel() { window.history.back();  
+                
+        }
+    </script>
+
 </html>

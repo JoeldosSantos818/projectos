@@ -5,17 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GestFrotas - Serviços</title>
-
-    <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-    
-    <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    
-    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Animate.css -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
 
     <style>
@@ -108,7 +100,6 @@
             line-height: 1.6;
         }
 
-        /* Grid de Serviços */
         .services-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -292,7 +283,7 @@
     <header> 
         <nav class="navbar navbar-expand-lg navbar-light sticky">
             <div class="container">
-                <a class="navbar-brand" href="{% url 'index' %}">
+                <a class="navbar-brand" href="{% url 'base' %}">
                     <i class="bi bi-truck"></i> GestFrotas
                 </a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" 
@@ -303,11 +294,20 @@
                 <div class="collapse navbar-collapse" id="navbarNav">
                     <ul class="navbar-nav ms-auto">
                         <li class="nav-item">
-                            <a class="nav-link" href="#">
-                                <i class="bi bi-gear"></i> Serviços
+                            <a class="nav-link active" href="{% url 'servico' %}">
+                                <i class="bi bi-gear"></i> Serviços   
+                            </a> 
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url "perfil" %}">
+                                <i class="bi bi-person-circle"></i> Perfil
                             </a>
                         </li>
-        
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url "notificacao" %}">
+                                <i class="bi bi-bell"></i> Notificações
+                            </a>
+                        </li>
                     </ul>
                 </div>
             </div>
@@ -319,7 +319,7 @@
             <p>Gerencie sua frota de forma inteligente e eficiente. Escolha um dos serviços abaixo para começar.</p>
         </div>
 
-        <!-- Cards de Serviços -->
+        
         <div class="services-grid">
             <a href="{% url 'veiculo' %}" class="service-card">
                 <div class="service-icon">
@@ -327,7 +327,7 @@
                 </div>
                 <h3>Veículos</h3>
                 <p>Gerencie toda a frota de veículos, incluindo manutenções, documentação e histórico.</p>
-                <span class="service-badge">Acessar →</span>
+                <span class="service-badge">Acessar → </span>
             </a>
 
             <a href="{% url 'motorista' %}" class="service-card">
@@ -357,9 +357,12 @@
                 <span class="service-badge">Acessar →</span>
             </a>
         </div>
-
     </main>
-    <!-- Bootstrap JS -->
+    
+    <footer>
+
+    </footer>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
